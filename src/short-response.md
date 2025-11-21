@@ -1,6 +1,7 @@
 # Short Responses
 
 For this short response assignment, aim to write a response with the following qualities (your instructor will give you feedback on these areas):
+
 - [] Addresses all parts of the prompt
 - [] Accurately uses relevant technical terminology
 - [] Is free of grammar and spelling mistakes (double check with grammarly!)
@@ -25,7 +26,7 @@ class Shape {
 
 class Circle extends Shape {
   constructor(radius) {
-    super('circle');
+    super("circle");
     this.radius = radius;
   }
   getArea() {
@@ -35,7 +36,7 @@ class Circle extends Shape {
 
 class Square extends Shape {
   constructor(side) {
-    super('square');
+    super("square");
     this.side = side;
   }
   getArea() {
@@ -53,6 +54,16 @@ Explain how this code demonstrates **polymorphism**. Why can we call `getArea()`
 
 ---
 
+This code demonstrates **polymorphism** because the same **method** `getArea()` is being implemented differently depending on which **class** is using it.
+
+- If we call `getArea()` using the `shape` class then 0 will just be returned
+
+- If we call `getArea()` using the `circle` class then the radius will get multiplied by itself than multiplied by pi (3.14...) and return the result
+
+- If we call `getArea()` using the `square` class then it'll just return the side size multiplied by itself
+
+We can call on `getArea()` without knowing what type of shape it is because the type **property** inside of shape doesn't need to be used at all, `getArea()` only requires properties of the class its being called from instead of the class its being derived from. `getArea()` only needs radius in the `circle` class or the side in the `square` class so the type property from shape isn't needed.
+
 ## Prompt 2
 
 Look at this code:
@@ -62,8 +73,8 @@ class Media {
   constructor(title) {
     this.title = title;
   }
-  play() { 
-    return `Playing media: ${this.title}`; 
+  play() {
+    return `Playing media: ${this.title}`;
   }
 }
 
@@ -90,10 +101,10 @@ class Podcast {
 const playlist = [
   new Song("Thriller", "Michael Jackson"),
   new Podcast("CodeNewbie", "Saron Yitbarek"),
-  new Media("voice-memo.mp3")
+  new Media("voice-memo.mp3"),
 ];
 
-playlist.forEach(item => {
+playlist.forEach((item) => {
   if (item instanceof Song) {
     console.log(item.playSong());
   } else if (item instanceof Podcast) {
@@ -111,3 +122,9 @@ This code works, but it has some problems. Answer the following:
 3. Explain what would happen if you wanted to add a new `Video` class. Compare how much work it would take with the original code versus your improved version.
 
 ## Response 2
+
+In order to make song and podcast classes use polymorphism I'd rename the `playSong` and `podcast` functions to just use the `play()` function inside of the Media class. In order to use inheritance all you'd have to do is make both `Song` and `Podcast` classes subclasses of Media by using the **extends** keyword then using the **super** keyword to allow `Song` and `Podcast` to use the Media title property.
+
+Now that we used polymorphism to simplify the methods to just `play()` we can just remove the **conditions** inside of the `foreach()` method, simplifying it to 1 line of code `playlist.forEach(item => console.log(item.play()))`
+
+Using both inheritance and polymorphism now all i'd have to do to add a `Video` class is just is use the class keyword to create video, add a constructor and extend it off `Media`, create a **constructor** using `Media` title property, add the play method and add the `video` class to the playlist **array**. If you didn't have to do polymorphism and inheritance then the video class would require its own title property and method which'll create more lines in the `foreach()`.
